@@ -66,9 +66,9 @@ My applied mathematics and market-analysis background also informs these Python 
 
 ## Experience
 
+- **Walmart Canada, Ottawa (2026–present)** — overnight operations, scanner-to-database inventory reconciliation and FIFO replenishment.
 - **Hidra (2024–2025)** — managed Python data pipelines and reporting workflows; reduced client response times by approximately 60%.
 - **Smart Prop Trader (2023–2024)** — Python backtesting, risk-reporting automation and anomaly detection for derivatives.
-- **Walmart Canada, Ottawa (2026–present)** — overnight operations, scanner-to-database inventory reconciliation and FIFO replenishment.
 - **JME Projetos, Brazil (2015–2019)** — civil engineering internship; checklists reduced approval rework by approximately 40%, with quantities and cost estimates across 140+ sites.
 
 ## Contact
