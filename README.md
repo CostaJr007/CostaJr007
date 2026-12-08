@@ -1,10 +1,10 @@
 # Adeilson Costa
 
-**Data & BI Analyst · Junior Data Engineer | Python · SQL · BigQuery · ETL/ELT · Data Quality**
+**Data & BI Analyst · Data Engineer · Applied AI | Python · SQL · BigQuery · ETL/ELT · RAG & MCP**
 
-Ottawa, ON, Canada · Open to Data Analyst, BI Analyst, Reporting Analyst, and Junior Data Engineer roles (on-site, hybrid, or remote).
+Ottawa, ON, Canada · Open to Data Analyst, BI Analyst, Reporting Analyst, and Junior Data / AI Engineer roles (on-site, hybrid, or remote).
 
-I build reproducible data pipelines that turn public datasets, APIs, documents, and time series into validated SQL tables, analytical models, and interactive web dashboards. My projects focus on incremental ingestion, Bronze/Silver/Gold layers, schema contracts, deduplication, source reconciliation, and automated testing.
+I build reproducible data pipelines and data-grounded AI systems that turn public datasets, APIs, documents, and time series into validated SQL tables, forecasting models, and interactive web dashboards. My work covers incremental ingestion, Bronze/Silver/Gold layers, schema contracts, source reconciliation, guarded SQL tool-calling/RAG copilots, and automated CI testing.
 
 B.Sc. in Applied Mathematics (Dec 2026), with two years of prior experience building Python reporting pipelines, regulatory compliance workflows, and market risk analyses. Completing the NPower Canada AI & Data Analytics program (Jan 2027), specializing in the Google Business Intelligence Professional Certificate alongside the IBM Data Analyst Certificate.
 
@@ -25,8 +25,8 @@ Reproducible ETL audit and queueing capacity model covering 159 Ontario emergenc
 End-to-end data platform combining official Brazilian grid-operator (ONS) datasets with meteorological observations and forecasts.
 
 - **Pipeline:** Incremental acquisition → Bronze raw files and SHA-256 manifests → typed Silver Parquet with Pandera/Pydantic validation and invalid-row quarantine → Gold analytical SQL views in DuckDB.
-- **Forecasting & validation:** Leakage-safe walk-forward backtests cutting D+1 net-load MAE by 5.0% against the bias-corrected operator schedule and D+2 MAE by 25.7% against a time-adjusted benchmark; verified by 15 pytest suites in GitHub Actions CI.
-- **Stack:** Python · Polars · pandas · DuckDB · Parquet · Pandera · Interactive HTML dashboard · pytest · GitHub Actions
+- **Forecasting & validation:** Leakage-safe walk-forward backtests (Ridge, gradient boosting) cutting D+1 net-load MAE by 5.0% against the bias-corrected operator schedule and D+2 MAE by 25.7% against a time-adjusted benchmark; verified by 15 pytest suites in GitHub Actions CI.
+- **Stack:** Python · Polars · pandas · DuckDB · Parquet · Pandera · scikit-learn · Interactive HTML dashboard · pytest
 
 ### 3. [Ontario Housing Audit: Municipal Targets & Funding](https://github.com/CostaJr007/ontario-housing-audit)
 **[Live Interactive Map](https://costajr007.github.io/ontario-housing-audit/reports/bff_2025_ontario_map.html)**
@@ -36,32 +36,33 @@ Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building 
 - **Audit & delivery:** Cross-checked 54,032 housing starts and 60,786 completions across official provincial releases, PDFs, and spreadsheets, publishing offline-ready `EPSG:3347` municipal maps validated with Python and browser tests.
 - **Stack:** Python · GeoPandas · Matplotlib · pypdf · openpyxl · Interactive HTML/JS maps · pytest
 
-### 4. [CongressQuantTracker](https://github.com/CostaJr007/congress-quant-tracker)
+### 4. [CongressQuantTracker: OCR Pipeline & Guarded SQL Copilot](https://github.com/CostaJr007/congress-quant-tracker)
 
 Document-to-database pipeline for public US House and Senate financial disclosures, enriched with post-trade equity returns.
 
-- **Pipeline & delivery:** PDF parsing and optional OCR with incremental overlap checkpoints, politician/trade deduplication, SQLite storage via SQLAlchemy, FastAPI REST endpoints, Next.js frontend, and a read-only SQL tool-calling copilot (15 pytest suites in CI).
-- **Stack:** Python · SQLAlchemy · SQLite · PDF/OCR · FastAPI · Next.js/TypeScript · pytest · GitHub Actions
+- **Pipeline & AI copilot:** PDF parsing and RapidOCR (ONNX) with incremental overlap checkpoints, entity deduplication, SQLite storage via SQLAlchemy, FastAPI endpoints, Next.js frontend, and a tool-calling LLM copilot (Anthropic/OpenAI/Groq) executing guarded read-only SQL queries (15 pytest suites in CI).
+- **Stack:** Python · SQLAlchemy · SQLite · RapidOCR · FastAPI · Next.js/TypeScript · Tool Calling · pytest
 
-## More Applied Engineering & Products
+## Applied AI, ML & Production Engineering
 
-| Project | Engineering & Data Focus |
+| Project | AI, ML & Systems Focus |
 | --- | --- |
-| **Québec Lingo** ([quebeclingo.ca](https://quebeclingo.ca) & Google Play) | Published Android app and offline web PWA for Québécois French: SQLite/Supabase relational schema (500 verbs, Bescherelle engine), spaced-repetition scheduler, and a Python/Azure Speech audio generation pipeline. |
-| [Athena-SDA](https://github.com/CostaJr007/Athena-SDA) | 250,000 orbital TLE records + space-weather history → canonical Parquet time-series schema → IsolationForest/XGBoost anomaly scoring (Mann-Whitney p ≈ 0.0013) + Docker and 13 pytest suites. |
-| [DSpark](https://github.com/CostaJr007/dspark) | Rust core (`dspark-core`) and Python SDK/MCP server (`FastMCP`) for multi-model code verification, dependency graph checks, and sandbox-graded evaluation in GitHub Actions CI. |
-| [Crypto ETL Pipeline](https://github.com/CostaJr007/crypto-etl-pipeline) | Paginated Binance REST extraction with retries → pandas/NumPy technical indicators → SQLAlchemy schema → containerized Streamlit/Plotly dashboard. |
+| [Athena-SDA](https://github.com/CostaJr007/Athena-SDA) | 250,000 orbital TLE records + space-weather history → Parquet schema → IsolationForest/XGBoost anomaly detection (Mann-Whitney p ≈ 0.0013) + grounded IBM Granite (`watsonx.ai`) RAG alert explainer keeping math scores immutable (Docker, 13 pytest suites). |
+| [Sovereign Anthology (Gemma-2-2B)](https://huggingface.co/KolmogorovAcc/sovereign-anthology-gemma-2-2b) · [Code](https://github.com/CostaJr007/sovereign-gotham) | Local PyTorch fine-tuning of `google/gemma-2-2b-it` (PEFT/LoRA `r=32`, NEFTune, completion-only loss masking via `torch-directml`) on 2,334 teacher-student distilled samples; shipped FP16 SafeTensors + quantized `Q4_K_M` GGUF for Ollama (**800+ Hugging Face downloads**) with ChromaDB RAG. |
+| [DSpark](https://github.com/CostaJr007/dspark) | Rust static-analysis core (`dspark-core`) and Python MCP server (`FastMCP`, `LiteLLM`) for IDE coding agents with multi-tier draft routing and sandbox `pytest`/`cargo test` verification in CI. |
+| [Viral Formula Studio](https://github.com/CostaJr007/viral-formula-studio) | Deterministic Python/`ffmpeg` video and speech metrics grounding IBM Granite 4 and Llama 3.2 Vision (`watsonx.ai`, `Agno`), deployed with FastAPI and Docker on IBM Cloud Code Engine (11 pytest suites). |
+| **Québec Lingo** ([quebeclingo.ca](https://quebeclingo.ca) & Google Play) | Published Android app and offline web PWA for Québécois French: SQLite/Supabase relational schema (500 verbs), spaced-repetition scheduler, and a Python/Azure Neural Speech TTS pipeline (5,458 audio clips). |
 
 ## Core Toolkit
 
-- **SQL & Databases:** PostgreSQL, Google BigQuery, DuckDB, SQLite, SQLAlchemy, Parquet, star schemas, CTEs, and window functions.
+- **SQL & Databases:** PostgreSQL, Google BigQuery, DuckDB, SQLite, SQLAlchemy, Parquet, ChromaDB, star schemas, CTEs, and window functions.
 - **Python & ETL:** pandas, Polars, NumPy, GeoPandas, Pydantic, Pandera, incremental checkpoints, invalid-row quarantine, and SHA-256 lineage.
-- **Dashboards & Apps:** Interactive HTML/SVG/JS dashboards, Plotly, Streamlit, FastAPI, React/TypeScript, and Excel (VBA).
-- **Testing & Ops:** pytest, Git/GitHub Actions CI, Docker, and Linux.
+- **Applied AI & ML:** RAG, guarded Text-to-SQL tool calling, MCP (`FastMCP`), PyTorch, Hugging Face (`transformers`, `peft`/LoRA, `datasets`), GGUF/Ollama, LiteLLM, Agno, CrewAI, RapidOCR (ONNX), scikit-learn, XGBoost, and IBM `watsonx.ai` / Anthropic / OpenAI / Groq APIs.
+- **Dashboards & Ops:** Interactive HTML/SVG/JS dashboards, Plotly, Streamlit, FastAPI, Docker, GitHub Actions CI, pytest, and Linux.
 
 ## Experience
 
-- **Freelance Web & Data Developer, Ottawa (2026–present)** — delivered production e-commerce web app ([rocheleaucosmetiques.com](https://rocheleaucosmetiques.com)) with Vitest/Playwright CI and public-data analytical pipelines.
+- **Freelance Data & Web Developer, Ottawa (2026–present)** — delivered production e-commerce web app ([rocheleaucosmetiques.com](https://rocheleaucosmetiques.com)) with Vitest/Playwright CI and public-data analytical pipelines.
 - **Walmart Canada, Ottawa (Aug–Nov 2026)** — overnight inventory operations, RF scanner-to-database stock reconciliation, and FIFO replenishment.
 - **Hidra Soluções Ambientais (2024–2025)** — Operations & Compliance Manager; built Python reporting pipelines and automated client workflows (-60% response time) alongside regulatory compliance documentation.
 - **Smart Prop Trader (2023–2024)** — FX Trader & Data Analyst; Python market-data automation, backtesting, risk reporting, and derivatives anomaly checks.
