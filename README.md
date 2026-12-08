@@ -1,77 +1,71 @@
 # Adeilson Costa
 
-**Data Engineering & Analytics | Python · SQL · ETL/ELT · Data Quality**
+**Data & BI Analyst · Junior Data Engineer | Python · SQL · BigQuery · ETL/ELT · Data Quality**
 
-Ottawa, ON, Canada · Open to junior data engineering and data analyst opportunities.
+Ottawa, ON, Canada · Open to Data Analyst, BI Analyst, Reporting Analyst, and Junior Data Engineer roles (on-site, hybrid, or remote).
 
-I build reproducible pipelines that turn APIs, public datasets, documents and time series into validated tables, analytical models and dashboards. My projects cover incremental ingestion, Bronze/Silver/Gold layers, schema validation, deduplication, data lineage and automated reporting.
+I build reproducible data pipelines that turn public datasets, APIs, documents, and time series into validated SQL tables, analytical models, and interactive web dashboards. My projects focus on incremental ingestion, Bronze/Silver/Gold layers, schema contracts, deduplication, source reconciliation, and automated testing.
 
-B.Sc. in Applied Mathematics, with experience in Python pipelines, operations reporting and quantitative market analysis. Currently in the NPower Canada AI & Data Analytics program, working toward the IBM Data Analyst Professional Certificate.
+B.Sc. in Applied Mathematics (Dec 2026), with two years of prior experience building Python reporting pipelines, regulatory compliance workflows, and market risk analyses. Completing the NPower Canada AI & Data Analytics program (Jan 2027), specializing in the Google Business Intelligence Professional Certificate alongside the IBM Data Analyst Certificate.
 
-## Featured data engineering projects
+## Featured Data & Analytics Projects
 
-### 1. [Brazil Power: Data Pipeline & Net-Load Forecasting](https://github.com/CostaJr007/brazil-power-netload-forecasting)
+### 1. [Ontario & Ottawa Emergency Care Capacity Audit](https://github.com/CostaJr007/ontario-health-audit)
+**[Live Interactive Dashboard](https://costajr007.github.io/ontario-health-audit/outputs/interactive_dashboard.html)**
 
-A data platform combining official Brazilian power-system data with weather observations and forecasts.
+Reproducible ETL audit and queueing capacity model covering 159 Ontario emergency departments and Ottawa's 5 acute-care hospitals (Sept 2025 – Aug 2026).
 
-- **Pipeline:** incremental acquisition → Bronze raw files and manifests → typed Silver Parquet with invalid-row quarantine → Gold SQL views in DuckDB.
-- **Engineering:** SHA-256 content addressing, source revision history, versioned transformations, schema contracts, backfills, per-source scheduling and run-status reporting.
-- **Delivery:** D+1/D+2 forecasting, walk-forward validation and leakage tests, plus a Parquet star schema and a Power BI project as code (PBIP/TMDL/DAX).
+- **Data quality & ETL:** Automated freshness gates (quarantining lagged 2013–2023 ambulance datasets), separated 151 admitting ERs from 8 urgent-care sites, and deterministically fixed 20 upstream hospital geocoding collisions in SQLite.
+- **Reconciliation & modeling:** Reconciled 8,115 monthly Ontario Health facility records within 2.57% of CIHI NACRS FY 2025–26 totals, and applied Little's Law to estimate 24/7 blocked ER stretchers (118.5 in Ottawa) and staffed inpatient bed shortfalls (+103 beds in Ottawa at 85% occupancy).
+- **Stack:** Python 3.12 · SQLite · SHA-256 provenance · Interactive HTML/SVG simulator
 
-**Stack:** Python · Polars · pandas · DuckDB · SQLite · Parquet · Power BI · pytest · GitHub Actions  
-[Architecture](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/architecture.md) · [Results and limitations](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/results.md)
+### 2. [Brazil Power: Data Pipeline & Net-Load Forecasting](https://github.com/CostaJr007/brazil-power-netload-forecasting)
+**[Live Forecast Dashboard](https://costajr007.github.io/brazil-power-netload-forecasting/dashboard/)** · **[Architecture](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/architecture.md)** · **[Results](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/results.md)**
 
-### 2. [CongressQuantTracker](https://github.com/CostaJr007/congress-quant-tracker)
+End-to-end data platform combining official Brazilian grid-operator (ONS) datasets with meteorological observations and forecasts.
 
-Document-to-database pipelines for public US congressional trading disclosures, enriched with market data.
+- **Pipeline:** Incremental acquisition → Bronze raw files and SHA-256 manifests → typed Silver Parquet with Pandera/Pydantic validation and invalid-row quarantine → Gold analytical SQL views in DuckDB.
+- **Forecasting & validation:** Leakage-safe walk-forward backtests cutting D+1 net-load MAE by 5.0% against the bias-corrected operator schedule and D+2 MAE by 25.7% against a time-adjusted benchmark; verified by 15 pytest suites in GitHub Actions CI.
+- **Stack:** Python · Polars · pandas · DuckDB · Parquet · Pandera · Interactive HTML dashboard · pytest · GitHub Actions
 
-- **Pipeline:** House/Senate filings → PDF parsing and optional OCR → shared validation and normalization → SQLite → FastAPI and analytical dashboards.
-- **Engineering:** incremental checkpoints with an overlap window for late filings, duplicate merging, source provenance, market-data caching and offline ingestion/API tests.
-- **Delivery:** searchable disclosures, sector analysis and estimated post-trade returns, with data definitions and source limitations documented.
+### 3. [Ontario Housing Audit: Municipal Targets & Funding](https://github.com/CostaJr007/ontario-housing-audit)
+**[Live Interactive Map](https://costajr007.github.io/ontario-housing-audit/reports/bff_2025_ontario_map.html)**
 
-**Stack:** Python · SQLAlchemy · SQLite · PDF/OCR · FastAPI · Next.js · pytest · GitHub Actions
+Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building Faster Fund (50 targeted municipalities out of 444) and federal Housing Accelerator Fund allocations.
 
-### 3. [Crypto ETL Pipeline](https://github.com/CostaJr007/crypto-etl-pipeline)
+- **Audit & delivery:** Cross-checked 54,032 housing starts and 60,786 completions across official provincial releases, PDFs, and spreadsheets, publishing offline-ready `EPSG:3347` municipal maps validated with Python and browser tests.
+- **Stack:** Python · GeoPandas · Matplotlib · pypdf · openpyxl · Interactive HTML/JS maps · pytest
 
-A focused end-to-end ETL project for cryptocurrency OHLCV market data.
+### 4. [CongressQuantTracker](https://github.com/CostaJr007/congress-quant-tracker)
 
-- **Pipeline:** paginated Binance REST extraction → pandas/NumPy indicators → SQLAlchemy/SQLite tables → Streamlit/Plotly dashboard.
-- **Engineering:** HTTP retries with backoff, unique keys for raw-candle deduplication, scheduled execution, run history and error logging.
-- **Delivery:** technical indicators, alerts and Docker Compose commands for the pipeline and dashboard.
+Document-to-database pipeline for public US House and Senate financial disclosures, enriched with post-trade equity returns.
 
-**Stack:** Python · pandas · NumPy · SQLAlchemy · SQLite · Streamlit · Plotly · Docker
+- **Pipeline & delivery:** PDF parsing and optional OCR with incremental overlap checkpoints, politician/trade deduplication, SQLite storage via SQLAlchemy, FastAPI REST endpoints, Next.js frontend, and a read-only SQL tool-calling copilot (15 pytest suites in CI).
+- **Stack:** Python · SQLAlchemy · SQLite · PDF/OCR · FastAPI · Next.js/TypeScript · pytest · GitHub Actions
 
-## More pipelines and applied analytics
+## More Applied Engineering & Products
 
-| Project | Pipeline and engineering focus |
+| Project | Engineering & Data Focus |
 | --- | --- |
-| [Athena-SDA](https://github.com/CostaJr007/Athena-SDA) | Public orbital histories + space-weather data → canonical time-series schema → deduplicated Parquet/CSV history → feature extraction, anomaly scoring and structured reports. Past-only model training and walk-forward validation. |
-| [Viral Formula Studio](https://github.com/CostaJr007/viral-formula-studio) | Video ingestion → captions/Whisper → transcript cleaning → deterministic ffmpeg/Python metrics → structured Pydantic/JSON profiles. Cached outputs, FastAPI, Docker image publishing with GitHub Actions and IBM Cloud Code Engine deployment. |
-| [Market News Telegram Bot](https://github.com/CostaJr007/market-news-telegram-bot) | RSS polling → GUID-based deduplication → keyword filtering → batched Telegram delivery. Persisted state, conditional HTTP requests, rate-limit handling, retries and rotating logs. |
+| **Québec Lingo** ([quebeclingo.ca](https://quebeclingo.ca) & Google Play) | Published Android app and offline web PWA for Québécois French: SQLite/Supabase relational schema (500 verbs, Bescherelle engine), spaced-repetition scheduler, and a Python/Azure Speech audio generation pipeline. |
+| [Athena-SDA](https://github.com/CostaJr007/Athena-SDA) | 250,000 orbital TLE records + space-weather history → canonical Parquet time-series schema → IsolationForest/XGBoost anomaly scoring (Mann-Whitney p ≈ 0.0013) + Docker and 13 pytest suites. |
+| [DSpark](https://github.com/CostaJr007/dspark) | Rust core (`dspark-core`) and Python SDK/MCP server (`FastMCP`) for multi-model code verification, dependency graph checks, and sandbox-graded evaluation in GitHub Actions CI. |
+| [Crypto ETL Pipeline](https://github.com/CostaJr007/crypto-etl-pipeline) | Paginated Binance REST extraction with retries → pandas/NumPy technical indicators → SQLAlchemy schema → containerized Streamlit/Plotly dashboard. |
 
-## Engineering toolkit
+## Core Toolkit
 
-- **Data processing:** Python, SQL, pandas, Polars, NumPy, DuckDB, SQLite, SQLAlchemy and Parquet.
-- **Pipeline reliability:** incremental loads, checkpoints, schema contracts, quarantine, deduplication, lineage, retries, backfills and run logs.
-- **Analytics and delivery:** Power BI project files, DAX, Streamlit, Plotly, FastAPI and scikit-learn.
-- **Development:** Git, Docker, GitHub Actions, pytest and Linux.
-
-## Quantitative foundations
-
-My applied mathematics and market-analysis background also informs these Python research projects:
-
-- [B3 Index Cash-and-Carry](https://github.com/CostaJr007/b3-index-cash-and-carry) — futures fair value, DI curves and bid/ask basis analysis.
-- [B3 Statistical Arbitrage](https://github.com/CostaJr007/b3-statistical-arbitrage-pairs-trading) — cointegration, mean reversion and backtesting.
-- [B3 Volatility Engine](https://github.com/CostaJr007/b3-vix-volatility-engine) — VIX-style replication, DI discounting and GARCH forecasts.
+- **SQL & Databases:** PostgreSQL, Google BigQuery, DuckDB, SQLite, SQLAlchemy, Parquet, star schemas, CTEs, and window functions.
+- **Python & ETL:** pandas, Polars, NumPy, GeoPandas, Pydantic, Pandera, incremental checkpoints, invalid-row quarantine, and SHA-256 lineage.
+- **Dashboards & Apps:** Interactive HTML/SVG/JS dashboards, Plotly, Streamlit, FastAPI, React/TypeScript, and Excel (VBA).
+- **Testing & Ops:** pytest, Git/GitHub Actions CI, Docker, and Linux.
 
 ## Experience
 
-- **Walmart Canada, Ottawa (2026–present)** — overnight operations, scanner-to-database inventory reconciliation and FIFO replenishment.
-- **Hidra (2024–2025)** — managed Python data pipelines and reporting workflows; reduced client response times by approximately 60%.
-- **Smart Prop Trader (2023–2024)** — Python backtesting, risk-reporting automation and anomaly detection for derivatives.
-- **JME Projetos, Brazil (2015–2019)** — civil engineering internship; checklists reduced approval rework by approximately 40%, with quantities and cost estimates across 140+ sites.
+- **Freelance Web & Data Developer, Ottawa (2026–present)** — delivered production e-commerce web app ([rocheleaucosmetiques.com](https://rocheleaucosmetiques.com)) with Vitest/Playwright CI and public-data analytical pipelines.
+- **Walmart Canada, Ottawa (Aug–Nov 2026)** — overnight inventory operations, RF scanner-to-database stock reconciliation, and FIFO replenishment.
+- **Hidra Soluções Ambientais (2024–2025)** — Operations & Compliance Manager; built Python reporting pipelines and automated client workflows (-60% response time) alongside regulatory compliance documentation.
+- **Smart Prop Trader (2023–2024)** — FX Trader & Data Analyst; Python market-data automation, backtesting, risk reporting, and derivatives anomaly checks.
 
 ## Contact
 
 [Email](mailto:adeilsonjc@gmail.com) · [LinkedIn](https://www.linkedin.com/in/adeilsoncostajr/) · Ottawa, ON, Canada
-
