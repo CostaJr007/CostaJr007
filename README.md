@@ -6,7 +6,7 @@ Ottawa, ON, Canada · Open to Data Analyst, BI Analyst, Reporting Analyst, and J
 
 I build reproducible data pipelines and data-grounded AI systems that turn public datasets, APIs, documents, and time series into validated SQL tables, forecasting models, and interactive web dashboards. My work covers incremental ingestion, Bronze/Silver/Gold layers, schema contracts, source reconciliation, guarded SQL tool-calling/RAG copilots, and automated CI testing.
 
-B.Sc. in Applied Mathematics (Dec 2026), with two years of prior experience building Python reporting pipelines, regulatory compliance workflows, and market risk analyses. Completing the NPower Canada AI & Data Analytics program (Jan 2027), specializing in the Google Business Intelligence Professional Certificate alongside the IBM Data Analyst Certificate.
+B.Sc. in Applied Mathematics (Dec 2026), with two years of prior experience building Python reporting pipelines, regulatory compliance workflows, and market risk analyses. Earned the IBM Data Analyst Professional Certificate (Dec 2026) and completing NPower Canada's AI & Data Analytics program (Jan 2027), specializing in the Google Business Intelligence Professional Certificate.
 
 ## Featured Data & Analytics Projects
 
