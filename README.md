@@ -10,7 +10,16 @@ B.Sc. in Applied Mathematics (Dec 2026), with two years of prior experience buil
 
 ## Featured Data & Analytics Projects
 
-### 1. [Ontario & Ottawa Emergency Care Capacity Audit](https://github.com/CostaJr007/ontario-health-audit)
+### 1. Ottawa Ledger: Civic Governance, Budget & Procurement Audit
+**[Live App (Vercel)](https://ottawa-ledger.vercel.app)**
+
+Bilingual (`EN` / `FR`) civic intelligence, 24-ward GIS, FY 2026 operating/capital budget sunburst, and forensic procurement audit platform for the **City of Ottawa**.
+
+- **Pipeline & audit:** Node.js and Python Bronze/Silver/Gold ETL auditing **5,588 deduplicated municipal contracts (`$5.91B`, `2023–2025`)** with Zod validation, vendor alias unification, and amendment-chain checks.
+- **ML forensics & viz:** Benford's Law digit tests, `$100K` RFP bunching, NLP scope-splitting clusters, Isolation Forest anomaly scoring, HHI concentration, and interactive D3.js governance/GIS views.
+- **Stack:** Next.js 14 · React 18 · TypeScript · Tailwind CSS · D3.js v7 · Zod · Python · Node.js · Vercel
+
+### 2. [Ontario & Ottawa Emergency Care Capacity Audit](https://github.com/CostaJr007/ontario-health-audit)
 **[Live Interactive Dashboard](https://costajr007.github.io/ontario-health-audit/outputs/interactive_dashboard.html)**
 
 Reproducible ETL audit and queueing capacity model covering 159 Ontario emergency departments and Ottawa's 5 acute-care hospitals (Sept 2025 – Aug 2026).
@@ -19,7 +28,7 @@ Reproducible ETL audit and queueing capacity model covering 159 Ontario emergenc
 - **Reconciliation & modeling:** Reconciled 8,115 monthly Ontario Health facility records within 2.57% of CIHI NACRS FY 2025–26 totals, and applied Little's Law to estimate 24/7 blocked ER stretchers (118.5 in Ottawa) and staffed inpatient bed shortfalls (+103 beds in Ottawa at 85% occupancy).
 - **Stack:** Python 3.12 · SQLite · SHA-256 provenance · Interactive HTML/SVG simulator
 
-### 2. [Brazil Power: Data Pipeline & Net-Load Forecasting](https://github.com/CostaJr007/brazil-power-netload-forecasting)
+### 3. [Brazil Power: Data Pipeline & Net-Load Forecasting](https://github.com/CostaJr007/brazil-power-netload-forecasting)
 **[Live Forecast Dashboard](https://costajr007.github.io/brazil-power-netload-forecasting/dashboard/)** · **[Architecture](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/architecture.md)** · **[Results](https://github.com/CostaJr007/brazil-power-netload-forecasting/blob/main/docs/results.md)**
 
 End-to-end data platform combining official Brazilian grid-operator (ONS) datasets with meteorological observations and forecasts.
@@ -28,7 +37,7 @@ End-to-end data platform combining official Brazilian grid-operator (ONS) datase
 - **Forecasting & validation:** Leakage-safe walk-forward backtests (Ridge, gradient boosting) cutting D+1 net-load MAE by 5.0% against the bias-corrected operator schedule and D+2 MAE by 25.7% against a time-adjusted benchmark; verified by 15 pytest suites in GitHub Actions CI.
 - **Stack:** Python · Polars · pandas · DuckDB · Parquet · Pandera · scikit-learn · Interactive HTML dashboard · pytest
 
-### 3. [Ontario Housing Audit: Municipal Targets & Funding](https://github.com/CostaJr007/ontario-housing-audit)
+### 4. [Ontario Housing Audit: Municipal Targets & Funding](https://github.com/CostaJr007/ontario-housing-audit)
 **[Live Interactive Map](https://costajr007.github.io/ontario-housing-audit/reports/bff_2025_ontario_map.html)**
 
 Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building Faster Fund (50 targeted municipalities out of 444) and federal Housing Accelerator Fund allocations.
@@ -36,7 +45,8 @@ Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building 
 - **Audit & delivery:** Cross-checked 54,032 housing starts and 60,786 completions across official provincial releases, PDFs, and spreadsheets, publishing offline-ready `EPSG:3347` municipal maps validated with Python and browser tests.
 - **Stack:** Python · GeoPandas · Matplotlib · pypdf · openpyxl · Interactive HTML/JS maps · pytest
 
-### 4. [CongressQuantTracker: OCR Pipeline & Guarded SQL Copilot](https://github.com/CostaJr007/congress-quant-tracker)
+### 5. [CongressQuantTracker: OCR Pipeline & Guarded SQL Copilot](https://github.com/CostaJr007/congress-quant-tracker)
+**[Live App (Vercel)](https://ci-terminal.vercel.app)**
 
 Document-to-database pipeline for public US House and Senate financial disclosures, enriched with post-trade equity returns.
 
@@ -51,14 +61,14 @@ Document-to-database pipeline for public US House and Senate financial disclosur
 | [Sovereign Anthology (Gemma-2-2B)](https://huggingface.co/KolmogorovAcc/sovereign-anthology-gemma-2-2b) · [Code](https://github.com/CostaJr007/sovereign-gotham) | Local PyTorch fine-tuning of `google/gemma-2-2b-it` (PEFT/LoRA `r=32`, NEFTune, completion-only loss masking via `torch-directml`) on 2,334 teacher-student distilled samples; shipped FP16 SafeTensors + quantized `Q4_K_M` GGUF for Ollama (**800+ Hugging Face downloads**) with ChromaDB RAG. |
 | [DSpark](https://github.com/CostaJr007/dspark) | Rust static-analysis core (`dspark-core`) and Python MCP server (`FastMCP`, `LiteLLM`) for IDE coding agents with multi-tier draft routing and sandbox `pytest`/`cargo test` verification in CI. |
 | [Viral Formula Studio](https://github.com/CostaJr007/viral-formula-studio) | Deterministic Python/`ffmpeg` video and speech metrics grounding IBM Granite 4 and Llama 3.2 Vision (`watsonx.ai`, `Agno`), deployed with FastAPI and Docker on IBM Cloud Code Engine (11 pytest suites). |
-| **Québec Lingo** ([quebeclingo.ca](https://quebeclingo.ca) & Google Play) | Published Android app and offline web PWA for Québécois French: SQLite/Supabase relational schema (500 verbs), spaced-repetition scheduler, and a Python/Azure Neural Speech TTS pipeline (5,458 audio clips). |
+| **Québec Lingo** ([quebeclingo.ca](https://quebeclingo.ca) · [Google Play](https://play.google.com/store/apps/details?id=com.quebec.lingo)) | Published Android app and offline web PWA for Québécois French: SQLite/Supabase relational schema (500 verbs), spaced-repetition scheduler, and a Python/Azure Neural Speech TTS pipeline (5,458 audio clips). |
 
 ## Core Toolkit
 
 - **SQL & Databases:** PostgreSQL, Google BigQuery, DuckDB, SQLite, SQLAlchemy, Parquet, ChromaDB, star schemas, CTEs, and window functions.
 - **Python & ETL:** pandas, Polars, NumPy, GeoPandas, Pydantic, Pandera, incremental checkpoints, invalid-row quarantine, and SHA-256 lineage.
 - **Applied AI & ML:** RAG, guarded Text-to-SQL tool calling, MCP (`FastMCP`), PyTorch, Hugging Face (`transformers`, `peft`/LoRA, `datasets`), GGUF/Ollama, LiteLLM, Agno, CrewAI, RapidOCR (ONNX), scikit-learn, XGBoost, and IBM `watsonx.ai` / Anthropic / OpenAI / Groq APIs.
-- **Dashboards & Ops:** Interactive HTML/SVG/JS dashboards, Plotly, Streamlit, FastAPI, Docker, GitHub Actions CI, pytest, and Linux.
+- **Frontend, Dashboards & Ops:** Next.js 14, React 18, TypeScript, D3.js v7, Interactive HTML/SVG/JS dashboards, Plotly, Streamlit, FastAPI, Docker, GitHub Actions CI, pytest, Vercel, and Linux.
 
 ## Experience
 
