@@ -45,7 +45,15 @@ Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building 
 - **Audit & delivery:** Cross-checked 54,032 housing starts and 60,786 completions across official provincial releases, PDFs, and spreadsheets, publishing offline-ready `EPSG:3347` municipal maps validated with Python and browser tests.
 - **Stack:** Python · GeoPandas · Matplotlib · pypdf · openpyxl · Interactive HTML/JS maps · pytest
 
-### 5. [CongressQuantTracker: OCR Pipeline & Guarded SQL Copilot](https://github.com/CostaJr007/congress-quant-tracker)
+### 5. [BI Capstone Project: Retail BigQuery Medallion & AI Audit Harness](https://github.com/CostaJr007/bi-capstone-project)
+
+End-to-end Business Intelligence capstone for a national retail chain with BigQuery SQL medallion architecture, IAM/RLS security, business docs (SRD/PRD/BI Strategy), and a Power BI Project (`.pbip` / PBIR + TMDL).
+
+- **Medallion SQL & governance:** `00_bronze` raw DDL → `01_staging` cleanup → `02_star_schema` fact/dim marts → `03_quality_checks` assertions → `04_security_iam` (RBAC, RLS, and PII-masked views).
+- **3-agent AI Audit Harness (CI):** Zero-dependency Python validators (`audit_etl_data.py`, `audit_bi_design.py`, `audit_reconciliation.py`) verifying schemas, PK/FK integrity, visual overlaps, star-schema rules, and KPI claims in GitHub Actions CI (`48 PASS · 2 WARN · 0 FAIL`).
+- **Stack:** BigQuery SQL · Python · Power BI Project (`.pbip` / TMDL / PBIR) · GitHub Actions CI
+
+### 6. [CongressQuantTracker: OCR Pipeline & Guarded SQL Copilot](https://github.com/CostaJr007/congress-quant-tracker)
 **[Live App (Vercel)](https://ci-terminal.vercel.app)**
 
 Document-to-database pipeline for public US House and Senate financial disclosures, enriched with post-trade equity returns.
