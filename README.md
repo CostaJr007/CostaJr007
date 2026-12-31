@@ -46,6 +46,7 @@ Municipal data reconciliation and geospatial audit of Ontario's C$1.2B Building 
 - **Stack:** Python · GeoPandas · Matplotlib · pypdf · openpyxl · Interactive HTML/JS maps · pytest
 
 ### 5. [BI Capstone Project: Retail BigQuery Medallion & AI Audit Harness](https://github.com/CostaJr007/bi-capstone-project)
+**[Live Interactive Dashboard](https://costajr007.github.io/bi-capstone-project/)**
 
 End-to-end Business Intelligence capstone for a national retail chain with BigQuery SQL medallion architecture, IAM/RLS security, business docs (SRD/PRD/BI Strategy), and a Power BI Project (`.pbip` / PBIR + TMDL).
 
